@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.pkg
+.fastgpt*/
+.env
+.env.*
+.secrets.local.json
