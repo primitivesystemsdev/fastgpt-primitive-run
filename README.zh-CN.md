@@ -2,6 +2,17 @@
 
 用户关闭应用时，季度报告可能仍在生成。下次访问时，可以用保存的运行 ID 判断是显示进度、引导用户回到应用下载报告，还是请运维人员排查。工具只查询一次，不提交或重试任务，也不下载文件。
 
+## 离线查看一份报告
+
+在[源码仓库](https://github.com/primitivesystemsdev/fastgpt-primitive-run)根目录使用 Node.js 22.18+ 或 24 和 pnpm 10.28.2。安装依赖可能需要联网。[示例](https://github.com/primitivesystemsdev/fastgpt-primitive-run/tree/main/examples)无需 FastGPT 服务或密钥。
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+node examples/read.mjs
+```
+
+同一份模拟报告先显示 `running`，再次查看时显示 `succeeded` 并列出一个文件。如需在自部署环境中使用，在仓库根目录运行 `pnpm run pack`，将生成的 `primitiveRun.pkg` 交给管理员安装。
+
 ## 连接工作流
 
 1. 支持自定义插件的自部署环境可由系统管理员通过 **系统工具 → 安装工具 → 从本地安装** 安装 `primitiveRun.pkg`。云端用户需等插件在应用市场上架后再安装。在工作流中添加 **查询 Primitive 运行状态** 节点。
