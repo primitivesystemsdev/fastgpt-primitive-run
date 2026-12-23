@@ -4,6 +4,17 @@
 
 A quarterly report is still running when its owner closes the app. When they return, use the saved receipt to decide whether to show progress, point them to the app’s download page, or ask an operator to investigate. The tool makes one read. It cannot submit work, retry a job or download a file.
 
+## Try a saved report offline
+
+From the [source checkout](https://github.com/primitivesystemsdev/fastgpt-primitive-run), use Node.js 22.18+ or 24 and pnpm 10.28.2. The install can download dependencies. The [example](https://github.com/primitivesystemsdev/fastgpt-primitive-run/tree/main/examples) needs no FastGPT host or key.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+node examples/read.mjs
+```
+
+The same synthetic report goes from `running` to `succeeded` with one listed file. For self-hosting, run `pnpm run pack` at the repository root. This creates the `primitiveRun.pkg` file for the administrator to install.
+
 ## Connect the workflow
 
 1. On a self-hosted installation with custom plugins enabled, have an administrator install `primitiveRun.pkg` from **System Tools → Install Tool → Install from Local**. Cloud users need the plugin to be available through Marketplace. Add **Check a Primitive run** as a workflow node.
