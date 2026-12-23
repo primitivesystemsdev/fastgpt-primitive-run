@@ -1,0 +1,27 @@
+{
+  "name": "fastgpt-plugin-primitive-run",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check one saved Primitive run before routing a FastGPT workflow.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "fastgpt-plugin build --minify",
+    "check": "fastgpt-plugin check --entry . --output ./dist",
+    "pack": "fastgpt-plugin pack --name primitiveRun",
+    "test": "node --test index.test.mjs",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@fastgpt-plugin/cli": "0.2.2",
+    "@fastgpt-plugin/sdk-factory": "1.2.0",
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
